@@ -20,7 +20,7 @@ public class IyzipaySSLSocketFactory extends SSLSocketFactory {
     private SSLSocketFactory defaultFactory;
     private boolean tlsv12Supported;
 
-    static IyzipaySSLSocketFactory getInstance() {
+    public static IyzipaySSLSocketFactory getInstance() {
         return instance;
     }
 

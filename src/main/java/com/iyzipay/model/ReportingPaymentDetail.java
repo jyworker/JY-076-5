@@ -4,6 +4,7 @@ import com.iyzipay.HttpClient;
 import com.iyzipay.IyzipayResource;
 import com.iyzipay.Options;
 import com.iyzipay.Request;
+import com.iyzipay.gateway.GatewayHttpClient;
 import com.iyzipay.request.ReportingPaymentDetailRequest;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -13,9 +14,21 @@ import java.util.List;
 
 public class ReportingPaymentDetail extends IyzipayResource {
 
+    private static final String API_NAME = "reporting_payment_detail";
+
     private List<PaymentDetail> payments;
 
     public static ReportingPaymentDetail create(ReportingPaymentDetailRequest request, Options options) {
+        String path = "/v2/reporting/payment/details";
+        String uri = options.getBaseUrl() + path + getQueryParams(request);
+        return GatewayHttpClient.getInstance().get(API_NAME, uri,
+                getHttpProxy(options),
+                getHttpHeadersV2(path, null, options),
+                null,
+                ReportingPaymentDetail.class);
+    }
+
+    public static ReportingPaymentDetail createDirect(ReportingPaymentDetailRequest request, Options options) {
         String path = "/v2/reporting/payment/details";
         String uri = options.getBaseUrl() + path + getQueryParams(request);
         return HttpClient.create().get(uri,
